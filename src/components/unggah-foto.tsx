@@ -3,8 +3,8 @@
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFormStatus } from 'react-dom';
-import { kompresFoto, ukuranDataUrl, formatUkuran, UKURAN_FOTO } from '@/lib/foto';
-import { simpanFoto, hapusFoto, simpanFotoDariUrl, type HasilFoto } from '@/app/actions/foto';
+import { kompresFoto, formatUkuran, UKURAN_FOTO } from '@/lib/foto';
+import { simpanFoto, hapusFoto, simpanFotoDariUrl } from '@/app/actions/foto';
 
 function TombolSimpan({ label = 'Simpan foto' }: { label?: string }) {
   const { pending } = useFormStatus();
@@ -58,6 +58,7 @@ export function UnggahFoto({
    * halaman lain (laporan) memakai alamat versi lama — akibatnya foto baru
    * tidak pernah terlihat. Jadi tarik ulang data dari server.
    */
+  /* eslint-disable react-hooks/set-state-in-effect -- sync action result to preview */
   useEffect(() => {
     if (state.sukses || stateUrl.sukses) {
       setPratinjau(fotoUrl);
@@ -70,6 +71,7 @@ export function UnggahFoto({
       router.refresh();
     }
   }, [state.sukses, stateUrl.sukses, stateHapus.sukses, router, fotoUrl]);
+  /* eslint-enable react-hooks/set-state-in-effect */
   const berkas = useRef<HTMLInputElement>(null);
 
   const pilihBerkas = async (f: File) => {
@@ -89,8 +91,6 @@ export function UnggahFoto({
   };
 
   const adaFoto = Boolean(pratinjau);
-  const hematPersen =
-    info && info.byte > 0 ? Math.round((1 - info.byte / (ukuranDataUrl(pratinjau ?? '') || 1)) * 100) : 0;
 
   return (
     <div className="kartu p-5">

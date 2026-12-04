@@ -69,6 +69,7 @@ export function FotoPenilaian({
    * alamat versi LAMA sehingga foto barunya tidak pernah terlihat.
    * Jadi: begitu server melaporkan sukses, tarik ulang data dari server.
    */
+  /* eslint-disable react-hooks/set-state-in-effect -- sync action result to preview */
   useEffect(() => {
     if (stateSimpan.sukses && !sudahDisimpan.current) {
       sudahDisimpan.current = true;
@@ -86,6 +87,7 @@ export function FotoPenilaian({
       router.refresh();
     }
   }, [stateSimpan.sukses, stateHapus.sukses, router, fotoUrl]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Kalau halaman dimuat ulang dan alamat foto dari server sudah berubah
   // (mis. dibuka di tab lain), samakan pratinjau dengan keadaan sebenarnya.

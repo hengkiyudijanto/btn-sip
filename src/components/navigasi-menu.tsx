@@ -47,9 +47,11 @@ export function NavigasiMenu({ menu }: { menu: ItemMenuNav[] }) {
   }, []);
 
   // tutup submenu setiap kali pindah halaman
+  /* eslint-disable react-hooks/set-state-in-effect -- close transient menu on navigation */
   useEffect(() => {
     setTerbuka(null);
   }, [pathname]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   /** Apakah halaman ini berada di dalam menu (induk atau salah satu anak)? */
   function sedangDiSini(m: ItemMenuNav): boolean {
