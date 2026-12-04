@@ -48,6 +48,16 @@ describe('menu Pegawai', () => {
 });
 
 describe('menu Parameter', () => {
+  it('pengamat melihat seluruh menu Laporan termasuk Rekap IMT', () => {
+    const menu = saringMenu('PENGAMAT');
+    const laporan = menu.find((m) => m.label === 'Laporan');
+    expect(laporan?.anak?.map((a) => a.href)).toEqual([
+      '/laporan/ranking',
+      '/laporan',
+      '/laporan/imt',
+    ]);
+  });
+
   it('admin melihat Parameter berisi Cabang, Jabatan, Peran, Periode', () => {
     const menu = saringMenu('ADMIN');
     const parameter = menu.find((m) => m.label === 'Parameter');

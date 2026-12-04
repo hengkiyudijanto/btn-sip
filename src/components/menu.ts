@@ -53,7 +53,7 @@ export const MENU: ItemMenuPohon[] = [
     anak: [
       { href: '/laporan/ranking', label: 'Laporan Service Individual Performance' },
       { href: '/laporan', label: 'Laporan Detail SIP' },
-      { href: '/laporan/imt', label: 'Laporan Rekap IMT', role: ['SUPERVISOR', 'MANAGER', 'ADMIN'] },
+      { href: '/laporan/imt', label: 'Laporan Rekap IMT' },
     ],
   },
   {

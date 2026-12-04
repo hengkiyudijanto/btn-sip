@@ -128,6 +128,7 @@ const HALAMAN: Record<string, Peran[] | null> = {
   // nilainya sendiri, dan itu ada di dasbornya.
   '/laporan': ['PENGAMAT', 'SUPERVISOR', 'MANAGER', 'ADMIN'],
   '/laporan/ranking': ['PENGAMAT', 'SUPERVISOR', 'MANAGER', 'ADMIN'],
+  '/laporan/imt': ['PENGAMAT', 'SUPERVISOR', 'MANAGER', 'ADMIN'],
   '/laporan/ekspor': ['SUPERVISOR', 'MANAGER', 'ADMIN'],
 
   '/penilaian': ['SUPERVISOR', 'MANAGER', 'ADMIN'],

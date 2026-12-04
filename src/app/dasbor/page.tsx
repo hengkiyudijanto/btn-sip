@@ -17,6 +17,7 @@ import { cakupanCabangUntukPegawai } from '@/lib/sip/cakupan-cabang-server';
 
 const LABEL_ROLE: Record<string, string> = {
   PEGAWAI: 'Pegawai',
+  PENGAMAT: 'Pengamat',
   SUPERVISOR: 'Supervisor',
   MANAGER: 'Manager',
   ADMIN: 'Administrator',

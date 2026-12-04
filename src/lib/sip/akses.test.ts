@@ -55,6 +55,7 @@ describe('PENGAMAT — hanya melihat', () => {
     expect(bolehBukaHalaman('PENGAMAT', '/dasbor')).toBe(true);
     expect(bolehBukaHalaman('PENGAMAT', '/laporan')).toBe(true);
     expect(bolehBukaHalaman('PENGAMAT', '/laporan/ranking')).toBe(true);
+    expect(bolehBukaHalaman('PENGAMAT', '/laporan/imt')).toBe(true);
   });
 
   it('PENGAMAT tetap boleh laporan walau PEGAWAI tidak', () => {
